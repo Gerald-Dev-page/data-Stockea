@@ -65,7 +65,8 @@ export function useClientes() {
       const matchTexto = !q || (
         c.nombre_razon_social?.toLowerCase().includes(q) ||
         c.direccion?.toLowerCase().includes(q) ||
-        c.telefono?.toLowerCase().includes(q)
+        c.telefono?.toLowerCase().includes(q) ||
+        c.email?.toLowerCase().includes(q)
       );
 
       const deuda = Number(c.saldo_deudor || 0);
@@ -94,6 +95,7 @@ export function useClientes() {
           nombre_razon_social: formData.nombre_razon_social.trim(),
           direccion: formData.direccion.trim(),
           telefono: formData.telefono.trim(),
+          email: formData.email?.trim() || null,
           saldo_deudor: 0
         }]);
 
@@ -118,7 +120,8 @@ export function useClientes() {
         .update({
           nombre_razon_social: editFormData.nombre_razon_social.trim(),
           direccion: editFormData.direccion.trim(),
-          telefono: editFormData.telefono.trim()
+          telefono: editFormData.telefono.trim(),
+          email: editFormData.email?.trim() || null
         })
         .eq('id_cliente', id);
 

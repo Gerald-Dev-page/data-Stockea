@@ -3,12 +3,18 @@ import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 
 export default function ModalEditarCliente({ cliente, onClose, onUpdate, saving }) {
-  const [formData, setFormData] = useState({ nombre_razon_social: '', direccion: '', telefono: '' });
+  const [formData, setFormData] = useState({
+    nombre_razon_social: '',
+    email: '',
+    direccion: '',
+    telefono: ''
+  });
 
   useEffect(() => {
     if (cliente) {
       setFormData({
         nombre_razon_social: cliente.nombre_razon_social || '',
+        email: cliente.email || '',
         direccion: cliente.direccion || '',
         telefono: cliente.telefono || ''
       });
@@ -45,6 +51,16 @@ export default function ModalEditarCliente({ cliente, onClose, onUpdate, saving 
               value={formData.nombre_razon_social} 
               onChange={(e) => setFormData({ ...formData, nombre_razon_social: e.target.value })} 
               required 
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Email (Opcional)</label>
+            <input 
+              type="email" 
+              placeholder="Ej: contacto@empresa.com"
+              value={formData.email} 
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })} 
             />
           </div>
 
@@ -91,4 +107,4 @@ export default function ModalEditarCliente({ cliente, onClose, onUpdate, saving 
       </div>
     </div>
   );
-} 
+}

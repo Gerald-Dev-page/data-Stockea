@@ -3,13 +3,18 @@ import { useState } from 'react';
 import { PlusCircle } from 'lucide-react';
 
 export default function ClienteFormCard({ onCreate, saving }) {
-  const [formData, setFormData] = useState({ nombre_razon_social: '', direccion: '', telefono: '' });
+  const [formData, setFormData] = useState({
+    nombre_razon_social: '',
+    email: '',
+    direccion: '',
+    telefono: ''
+  });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const ok = await onCreate(formData);
     if (ok) {
-      setFormData({ nombre_razon_social: '', direccion: '', telefono: '' });
+      setFormData({ nombre_razon_social: '', email: '', direccion: '', telefono: '' });
     }
   };
 
@@ -20,15 +25,26 @@ export default function ClienteFormCard({ onCreate, saving }) {
       </h3>
 
       <form onSubmit={handleSubmit} className="productos-form">
-        <div className="form-group">
-          <label>Razón Social o Nombre Completo</label>
-          <input
-            type="text"
-            placeholder="Ej: Distribuidora Central S.R.L."
-            value={formData.nombre_razon_social}
-            onChange={(e) => setFormData({ ...formData, nombre_razon_social: e.target.value })}
-            required
-          />
+        <div className="form-row" style={{ gridTemplateColumns: '1.4fr 1fr' }}>
+          <div className="form-group">
+            <label>Razón Social o Nombre Completo</label>
+            <input
+              type="text"
+              placeholder="Ej: Distribuidora Central S.R.L."
+              value={formData.nombre_razon_social}
+              onChange={(e) => setFormData({ ...formData, nombre_razon_social: e.target.value })}
+              required
+            />
+          </div>
+          <div className="form-group">
+            <label>Email (Opcional)</label>
+            <input
+              type="email"
+              placeholder="Ej: contacto@empresa.com"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            />
+          </div>
         </div>
 
         <div className="form-row" style={{ gridTemplateColumns: '1.4fr 1fr' }}>

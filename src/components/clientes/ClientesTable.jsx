@@ -31,7 +31,7 @@ export default function ClientesTable({
             <input 
               type="text" 
               className="clientes-search-input"
-              placeholder="Buscar por nombre, tel o dir..." 
+              placeholder="Buscar por nombre, tel, email o dir..." 
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
@@ -73,6 +73,7 @@ export default function ClientesTable({
             <thead>
               <tr>
                 <th>Cliente</th>
+                <th>Email</th>
                 <th>Dirección</th>
                 <th>Teléfono</th>
                 <th>Saldo Deudor</th>
@@ -93,6 +94,7 @@ export default function ClientesTable({
                         {c.nombre_razon_social}
                       </span>
                     </td>
+                    <td className="td-muted">{c.email || '—'}</td>
                     <td className="td-muted">{c.direccion || '—'}</td>
                     <td className="td-muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
                       {c.telefono || '—'}
@@ -158,7 +160,7 @@ export default function ClientesTable({
               })}
               {clientesPaginados.length === 0 && (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--color-text-muted)' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--color-text-muted)' }}>
                     No se encontraron clientes registrados bajo este criterio.
                   </td>
                 </tr>
